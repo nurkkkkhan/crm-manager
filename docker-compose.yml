@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - SECRET_KEY=${SECRET_KEY:?SECRET_KEY must be set in .env}
+      - DATABASE_URL=sqlite:////app/data/crm.db
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
+      # Used once, to create the initial admin account on an empty database.
+      - ADMIN_EMAIL=${ADMIN_EMAIL:?ADMIN_EMAIL must be set in .env}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?ADMIN_PASSWORD must be set in .env}
+      - ADMIN_NAME=${ADMIN_NAME:-Administrator}
+    volumes:
+      - crm-data:/app/data
+    restart: unless-stopped
+    # Not published to the host — only reachable by the frontend container
+    # over the internal compose network.
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      # Bound to localhost only — host nginx terminates TLS and proxies here.
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  crm-data:

@@ -1,0 +1,21 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+backend/crm.db
+backend/data/
+
+# Secrets
+.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Misc
+.DS_Store
+
+.agents/
+paper/
+.claude/
+skills-lock.json
